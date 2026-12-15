@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Tokens. Each agent has a signal colour that follows it through plan, artifacts and chat. */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --sunken: #e4e8ed;
+  --line: #d3d9e0;
+  --line-strong: #b5bfca;
+  --ink: #17202b;
+  --muted: #566372;
+  --faint: #8592a1;
+  --primary: #1f3a5c;
+  --primary-ink: #ffffff;
+  --focus: #3b7bd6;
+  --ok: #1b7f4b;
+  --warn: #a5650a;
+  --bad: #b8323b;
+  --a-orchestrator: #4b5868;
+  --a-researcher: #0e8072;
+  --a-analyst: #b16c0c;
+  --a-engineer: #6a4bd1;
+  --a-writer: #2463c4;
+  --a-reviewer: #be3a67;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171d; --surface: #1a2028; --sunken: #232a34; --line: #2e3742; --line-strong: #435060;
+    --ink: #e6ebf1; --muted: #a3afbd; --faint: #75828f; --primary: #8fb3e8; --primary-ink: #0d1520; --focus: #7aa7ec;
+    --ok: #4cc283; --warn: #e0a346; --bad: #f07178;
+    --a-orchestrator: #a3afbd; --a-researcher: #3cc7b4; --a-analyst: #e5a54a; --a-engineer: #a68cf5; --a-writer: #6fa3f2; --a-reviewer: #ef7aa1;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171d; --surface: #1a2028; --sunken: #232a34; --line: #2e3742; --line-strong: #435060;
+  --ink: #e6ebf1; --muted: #a3afbd; --faint: #75828f; --primary: #8fb3e8; --primary-ink: #0d1520; --focus: #7aa7ec;
+  --ok: #4cc283; --warn: #e0a346; --bad: #f07178;
+  --a-orchestrator: #a3afbd; --a-researcher: #3cc7b4; --a-analyst: #e5a54a; --a-engineer: #a68cf5; --a-writer: #6fa3f2; --a-reviewer: #ef7aa1;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+}
+
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-ui), system-ui, sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+
+.thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+/* The one orchestrated motion: a running step's lane pulses. */
+@keyframes lane { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.lane-running { animation: lane 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .lane-running { animation: none; } }
+
+/* Markdown documents */
+.prose-doc { line-height: 1.65; font-size: 14.5px; max-width: 72ch; }
+.prose-doc h1 { font-size: 1.6rem; line-height: 1.25; font-weight: 650; margin: 0 0 .9rem; letter-spacing: -.01em; }
+.prose-doc h2 { font-size: 1.15rem; font-weight: 650; margin: 1.6rem 0 .5rem; }
+.prose-doc h3 { font-size: 1rem; font-weight: 650; margin: 1.2rem 0 .4rem; }
+.prose-doc p, .prose-doc ul, .prose-doc ol, .prose-doc blockquote, .prose-doc table, .prose-doc pre { margin: 0 0 .85rem; }
+.prose-doc ul { list-style: disc; padding-left: 1.3rem; }
+.prose-doc ol { list-style: decimal; padding-left: 1.4rem; }
+.prose-doc li { margin: .2rem 0; }
+.prose-doc a { color: var(--a-writer); text-decoration: underline; text-underline-offset: 2px; }
+.prose-doc blockquote { border-left: 3px solid var(--line-strong); padding: .2rem 0 .2rem .9rem; color: var(--muted); }
+.prose-doc code { font-family: var(--font-code), monospace; font-size: .88em; background: var(--sunken); padding: .1rem .3rem; border-radius: 4px; }
+.prose-doc pre { background: var(--sunken); padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; }
+.prose-doc pre code { background: none; padding: 0; }
+.prose-doc table { border-collapse: collapse; font-size: 13px; display: block; overflow-x: auto; }
+.prose-doc th, .prose-doc td { border: 1px solid var(--line); padding: .35rem .6rem; text-align: left; }
+.prose-doc th { background: var(--sunken); font-weight: 600; }
+.chat-md p { margin: 0 0 .5rem; } .chat-md p:last-child { margin: 0; }
+.chat-md ol { list-style: decimal; padding-left: 1.3rem; margin: .3rem 0 .5rem; }
+.chat-md ul { list-style: disc; padding-left: 1.2rem; margin: .3rem 0 .5rem; }
+.chat-md code { font-family: var(--font-code), monospace; font-size: .9em; background: var(--sunken); padding: 0 .25rem; border-radius: 3px; }
